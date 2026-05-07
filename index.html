@@ -1,0 +1,477 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --L:#BFFF00;--Ld:#8FB800;--Ldk:#2A3A00;--Lx:#0A1200;
+  --BG:#080808;--C1:#111;--C2:#181818;--C3:#222;
+  --BD:#2a2a2a;--TX:#E0E0E0;--MU:#666;--MU2:#444;
+}
+
+.wrap{background:var(--BG);color:var(--TX);font-family:'Space Mono',monospace;min-height:100vh}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:translateX(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes scanline{0%{transform:translateY(-100%)}100%{transform:translateY(400%)}}
+@keyframes blink{0%,100%{border-color:var(--L)}50%{border-color:transparent}}
+@keyframes rimGlow{0%,100%{box-shadow:0 0 0 1px var(--Ld)}50%{box-shadow:0 0 0 2px var(--L)}}
+@keyframes dash{to{stroke-dashoffset:0}}
+@keyframes pop{0%{transform:scale(.92)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.hdr{background:var(--L);padding:22px 24px 18px;position:relative;overflow:hidden;animation:fadeUp .5s ease}
+.hdr::after{content:'';position:absolute;top:0;left:-100%;width:60px;height:100%;background:rgba(255,255,255,.25);transform:skewX(-20deg);animation:scanline 3s linear infinite}
+.hdr-badge{font-size:9px;font-weight:700;letter-spacing:3px;color:var(--Ldk);text-transform:uppercase;margin-bottom:4px}
+.hdr-title{font-family:'Bebas Neue',sans-serif;font-size:34px;color:#080808;line-height:1;letter-spacing:2px}
+.hdr-sub{font-size:10px;color:var(--Ldk);margin-top:5px;letter-spacing:.5px}
+
+.phase-nav{display:flex;background:var(--C1);border-bottom:1px solid var(--BD);overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:10}
+.phase-nav::-webkit-scrollbar{display:none}
+.ptab{flex-shrink:0;padding:11px 14px;font-family:'Space Mono',monospace;font-size:9px;font-weight:700;letter-spacing:1px;color:var(--MU);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;transition:color .2s,border-color .2s;text-transform:uppercase;white-space:nowrap}
+.ptab:hover:not(.lk){color:var(--L)}
+.ptab.on{color:var(--L);border-bottom-color:var(--L)}
+.ptab.lk{color:var(--MU2);cursor:default}
+
+.prog-wrap{padding:10px 20px 0;animation:fadeUp .4s ease}
+.prog-bar{height:2px;background:var(--BD);border-radius:1px;overflow:hidden}
+.prog-fill{height:100%;background:var(--L);border-radius:1px;transition:width .6s cubic-bezier(.4,0,.2,1)}
+.prog-lbl{font-size:9px;color:var(--MU);text-align:right;margin-top:4px;letter-spacing:1px}
+
+.body{padding:20px}
+
+.pnl{display:none;animation:fadeUp .4s ease}
+.pnl.on{display:block}
+
+.sec-title{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--L);letter-spacing:1px;margin-bottom:3px}
+.sec-desc{font-size:11px;color:var(--MU);margin-bottom:18px;line-height:1.7}
+
+.qcard{background:var(--C1);border:1px solid var(--BD);border-radius:8px;padding:16px;margin-bottom:14px;animation:slideIn .35s ease}
+.qlbl{font-size:9px;color:var(--L);font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:7px}
+.qtxt{font-size:12px;color:var(--TX);margin-bottom:11px;line-height:1.6}
+
+.ogrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.obtn{background:var(--C2);border:1px solid var(--BD);border-radius:6px;padding:10px 12px;font-family:'Space Mono',monospace;font-size:10px;color:var(--TX);cursor:pointer;text-align:left;transition:border-color .15s,color .15s,background .15s;line-height:1.5}
+.obtn:hover{border-color:var(--L);color:var(--L)}
+.obtn.sel{background:var(--Ldk);border-color:var(--L);color:var(--L);animation:pop .3s ease}
+
+.inp{width:100%;background:var(--C2);border:1px solid var(--BD);border-radius:6px;padding:10px 12px;font-family:'Space Mono',monospace;font-size:11px;color:var(--TX);outline:none;margin-top:8px;transition:border-color .2s}
+.inp:focus{border-color:var(--L);animation:blink .8s step-end 3}
+
+.cta{width:100%;background:var(--L);color:#080808;border:none;border-radius:8px;padding:14px;font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:3px;cursor:pointer;margin-top:14px;transition:background .2s,transform .15s;animation:rimGlow 2s ease infinite}
+.cta:hover{background:#D4FF1A;transform:scale(1.01)}
+.cta:disabled{background:var(--C3);color:var(--MU2);cursor:not-allowed;animation:none;transform:none}
+
+.res{background:var(--Ldk);border:1px solid var(--L);border-radius:8px;padding:16px;margin-top:14px;animation:pop .4s ease}
+.res-title{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--L);margin-bottom:8px;letter-spacing:1px}
+.res-txt{font-size:11px;color:#CCFF80;line-height:1.9}
+.res-txt strong{color:var(--L)}
+
+.navrow{display:flex;gap:8px;margin-top:18px}
+.nbtn{flex:1;background:var(--C2);border:1px solid var(--BD);border-radius:6px;padding:10px;font-family:'Space Mono',monospace;font-size:9px;font-weight:700;color:var(--MU);cursor:pointer;letter-spacing:1px;text-transform:uppercase;transition:all .15s}
+.nbtn:hover:not(:disabled){border-color:var(--L);color:var(--L)}
+.nbtn.pri{background:var(--L);color:#080808;border-color:var(--L);font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px;transition:background .2s,transform .15s}
+.nbtn.pri:hover{background:#D4FF1A;transform:scale(1.01)}
+
+.offer-hero{background:var(--Lx);border:1px solid var(--L);border-radius:8px;padding:18px;text-align:center;margin:12px 0;animation:rimGlow 2.5s ease infinite}
+.offer-txt{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--L);line-height:1.35;letter-spacing:1px}
+
+.pgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0}
+.pcard{background:var(--C2);border:1px solid var(--BD);border-radius:8px;padding:13px;text-align:center;transition:border-color .2s}
+.pcard.star{border-color:var(--L);background:var(--Ldk);animation:rimGlow 2s ease infinite}
+.ptier{font-size:9px;color:var(--MU);font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px}
+.pcard.star .ptier{color:#CCFF80}
+.pamt{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--L);letter-spacing:1px}
+.pdet{font-size:10px;color:var(--MU);margin-top:5px;line-height:1.5}
+.pcard.star .pdet{color:#CCFF80}
+
+.slist{margin:8px 0}
+.sitem{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--BD);align-items:flex-start;animation:slideIn .3s ease}
+.sitem:last-child{border-bottom:none}
+.snum{width:24px;height:24px;background:var(--L);color:#080808;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;margin-top:1px}
+.stit{font-size:12px;font-weight:700;color:var(--L);margin-bottom:2px}
+.sdesc{font-size:11px;color:var(--MU);line-height:1.6}
+
+.tcard{background:var(--C2);border:1px solid var(--BD);border-left:3px solid var(--L);border-radius:0 6px 6px 0;padding:12px 14px;margin-bottom:10px;animation:slideIn .3s ease}
+.tlbl{font-size:9px;color:var(--L);font-weight:700;letter-spacing:2px;margin-bottom:7px;text-transform:uppercase}
+.ttxt{font-size:11px;color:var(--TX);line-height:1.9;font-style:italic}
+
+.cpbtn{background:none;border:1px solid var(--L);border-radius:4px;color:var(--L);font-family:'Space Mono',monospace;font-size:9px;padding:4px 10px;cursor:pointer;margin-top:8px;font-weight:700;letter-spacing:1px;transition:all .15s}
+.cpbtn:hover,.cpbtn.ok{background:var(--L);color:#080808}
+
+.abox{background:var(--Lx);border:1px solid var(--Ld);border-radius:6px;padding:14px;margin:10px 0;animation:slideIn .3s ease}
+.albl{font-size:9px;color:var(--Ld);font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:7px}
+.atxt{font-size:11px;color:#CCFF80;line-height:1.9}
+.avar{background:rgba(191,255,0,.15);color:var(--L);padding:1px 5px;border-radius:3px;font-weight:700}
+
+.drow{display:flex;gap:10px;background:var(--C2);border:1px solid var(--BD);border-radius:8px;padding:12px;margin-bottom:8px;align-items:center;transition:border-color .2s}
+.drow:hover{border-color:var(--L)}
+.dtime{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--L);min-width:68px;letter-spacing:1px}
+.dtask{font-size:11px;color:var(--TX);line-height:1.6}
+.ddur{font-size:10px;color:var(--L);background:var(--Ldk);border-radius:20px;padding:2px 9px;margin-left:auto;white-space:nowrap}
+
+.sblock{background:var(--Lx);border:1px solid var(--Ld);border-radius:6px;padding:14px;margin:10px 0}
+.srole{font-size:9px;color:var(--Ld);font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+.stxt{font-size:11px;color:#CCFF80;line-height:1.9}
+
+.chip{display:inline-block;background:var(--Ldk);color:var(--L);border-radius:4px;padding:3px 8px;font-size:9px;font-weight:700;letter-spacing:1px;margin:2px}
+
+.tool-card{background:var(--C2);border:1px solid var(--BD);border-radius:8px;padding:14px;margin-bottom:10px;transition:border-color .2s,transform .15s}
+.tool-card:hover{border-color:var(--L);transform:translateX(3px)}
+.tool-name{font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--L);letter-spacing:1px;margin-bottom:4px}
+.tool-desc{font-size:11px;color:var(--MU);line-height:1.7}
+.tool-badge{display:inline-block;background:var(--Ldk);color:var(--L);border-radius:3px;padding:2px 8px;font-size:9px;font-weight:700;margin-top:6px;letter-spacing:1px}
+
+.fin-box{background:var(--Ldk);border:2px solid var(--L);border-radius:8px;padding:20px;margin-top:16px;animation:rimGlow 2s ease infinite}
+.fin-title{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--L);margin-bottom:10px;letter-spacing:1px}
+.fin-txt{font-size:11px;color:#CCFF80;line-height:2}
+</style>
+
+<div class="wrap">
+
+<div class="hdr">
+  <div class="hdr-badge">AI Business Automation Coach &bull; 9 Phases</div>
+  <div class="hdr-title">Automate &amp; Earn</div>
+  <div class="hdr-sub">Zero skills &rarr; First paying client &mdash; step-by-step execution system</div>
+</div>
+
+<div class="phase-nav" id="nav"></div>
+
+<div class="prog-wrap" id="progWrap" style="display:none">
+  <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:11%"></div></div>
+  <div class="prog-lbl" id="progLbl">Phase 1 of 9</div>
+</div>
+
+<div class="body" id="panels"></div>
+
+</div>
+
+<script>
+const S={market:null,btype:null,device:null,unlocked:0,cur:0};
+const PHASES=['Setup','Service','Build','Tools','Clients','Outreach','AI Tools','Close','Deliver'];
+
+const niches={
+  coaches:{name:'Online Coaches',why:'Coaches spend hours replying to DMs, emails, and booking calls manually. They lose leads because they reply too slow. They WILL pay for automation that saves them 10+ hours/week.',offer:'I help online coaches automate their client replies and lead follow-up so they never lose a lead again',service:'appointment booking + auto DM replies',low:'$200',mid:'$500',high:'$1,200',lowD:'Basic auto-reply setup',midD:'Reply + booking + follow-up — best value',highD:'Full AI assistant + monthly maintenance'},
+  realestate:{name:'Real Estate Agents',why:'Agents get dozens of leads daily but can\'t respond fast enough. A slow reply = lost deal. They have money and a real pain. Easy to sell automation that replies to leads in seconds.',offer:'I help real estate agents auto-reply to leads in under 60 seconds using AI so they never lose a deal',service:'instant lead reply + follow-up sequence',low:'$300',mid:'$700',high:'$1,500',lowD:'Auto lead reply only',midD:'Reply + 5-step follow-up — most popular',highD:'Full AI CRM automation'},
+  ecommerce:{name:'Ecommerce Store Owners',why:'They get 100s of customer questions daily — shipping, refunds, product info. Most handle it manually. Automation = huge time save. They understand ROI quickly.',offer:'I help online store owners automate customer support messages so they save 20+ hours per week',service:'FAQ auto-replies + order update messages',low:'$150',mid:'$400',high:'$900',lowD:'Basic FAQ bot setup',midD:'FAQ + order update automation',highD:'Full store support automation'},
+  local:{name:'Local Service Businesses',why:'Plumbers, dentists, salons — they miss calls and lose jobs daily. A simple missed-call text-back automation alone is worth $500+/mo to them. Easy sell, high impact.',offer:'I help local businesses automatically reply to missed calls and collect leads 24/7',service:'missed-call text-back + lead form automation',low:'$150',mid:'$350',high:'$750',lowD:'Missed-call reply only',midD:'Reply + lead form + follow-up',highD:'Full local automation suite'}
+};
+
+function pickNiche(market,btype){
+  if(btype==='online')return market==='local'?'coaches':'coaches';
+  if(btype==='local')return'local';
+  return'coaches';
+}
+
+function buildNav(){
+  const nav=document.getElementById('nav');
+  nav.innerHTML='';
+  PHASES.forEach((p,i)=>{
+    const b=document.createElement('button');
+    b.className='ptab'+(i===S.cur?' on':'')+(i>S.unlocked?' lk':'');
+    b.textContent='P'+(i+1)+': '+p;
+    b.id='tab'+i;
+    b.onclick=()=>i<=S.unlocked&&goPhase(i);
+    nav.appendChild(b);
+  });
+}
+
+function goPhase(n){
+  S.cur=n;
+  document.querySelectorAll('.pnl').forEach(p=>p.classList.remove('on'));
+  document.getElementById('p'+n).classList.add('on');
+  buildNav();
+  const pct=Math.round(((n+1)/9)*100);
+  document.getElementById('progFill').style.width=pct+'%';
+  document.getElementById('progLbl').textContent='Phase '+(n+1)+' of 9 — '+pct+'% complete';
+  document.getElementById('progWrap').style.display='block';
+}
+
+function unlock(n){
+  if(n>S.unlocked)S.unlocked=n;
+  const tab=document.getElementById('tab'+n);
+  if(tab)tab.classList.remove('lk');
+  goPhase(n);
+}
+
+function sel(k,v,el){
+  S[k]=v;
+  el.closest('.qcard').querySelectorAll('.obtn').forEach(b=>b.classList.remove('sel'));
+  el.classList.add('sel');
+  if(S.market&&S.btype&&S.device)document.getElementById('p1cta').disabled=false;
+}
+
+function copyT(btn,txt){
+  navigator.clipboard.writeText(txt).then(()=>{btn.textContent='COPIED!';btn.classList.add('ok');setTimeout(()=>{btn.textContent='COPY';btn.classList.remove('ok')},2000)});
+}
+
+function buildP1(){
+  return`<div class="sec-title">Phase 1: Beginner Setup</div>
+<div class="sec-desc">Answer 3 questions. Coach picks your niche, explains why it works, and sets your direction.</div>
+<div class="qcard"><div class="qlbl">Q1 — Target Market</div><div class="qtxt">Which market do you want to target?</div><div class="ogrid">
+<button class="obtn" onclick="sel('market','global',this)">Global<br><span style="font-size:9px;color:#555">Any country, online</span></button>
+<button class="obtn" onclick="sel('market','local',this)">Local<br><span style="font-size:9px;color:#555">My own city</span></button>
+<button class="obtn" onclick="sel('market','usa',this)">USA<br><span style="font-size:9px;color:#555">US businesses</span></button>
+<button class="obtn" onclick="sel('market','uk',this)">UK / Europe<br><span style="font-size:9px;color:#555">European market</span></button>
+</div></div>
+<div class="qcard"><div class="qlbl">Q2 — Business Type</div><div class="qtxt">Do you prefer online or local businesses?</div><div class="ogrid">
+<button class="obtn" onclick="sel('btype','online',this)">Online Businesses<br><span style="font-size:9px;color:#555">Coaches, stores, agencies</span></button>
+<button class="obtn" onclick="sel('btype','local',this)">Local Businesses<br><span style="font-size:9px;color:#555">Salons, dentists, plumbers</span></button>
+</div></div>
+<div class="qcard"><div class="qlbl">Q3 — Your Device</div><div class="qtxt">What do you work on?</div><div class="ogrid">
+<button class="obtn" onclick="sel('device','laptop',this)">Laptop only</button>
+<button class="obtn" onclick="sel('device','phone',this)">Phone only</button>
+<button class="obtn" onclick="sel('device','both',this)">Both</button>
+<button class="obtn" onclick="sel('device','plus',this)">Laptop + extras</button>
+</div></div>
+<button class="cta" id="p1cta" disabled onclick="doP1()">ANALYZE MY SETUP &rarr;</button>
+<div id="p1res" style="display:none"></div>`;
+}
+
+function doP1(){
+  const key=S.btype==='local'?'local':'coaches';
+  S.nicheKey=key;
+  const n=niches[key];
+  document.getElementById('p1res').innerHTML=`<div class="res"><div class="res-title">Your Niche: ${n.name}</div><div class="res-txt">
+<strong>Why this niche:</strong><br>${n.why}<br><br>
+<strong>What you will sell:</strong> ${n.service}<br>
+<strong>Market:</strong> ${S.market.toUpperCase()} &bull; <strong>Device:</strong> ${S.device.toUpperCase()}<br><br>
+✅ Setup complete. Phase 2 builds your offer.
+</div></div>
+<div class="navrow"><button class="nbtn pri" onclick="buildAndUnlock(1)">NEXT: BUILD YOUR OFFER &rarr;</button></div>`;
+  document.getElementById('p1res').style.display='block';
+  buildP2();buildP3();buildP4();buildP5();buildP6();buildP7();buildP8();buildP9();
+}
+
+function buildP2(){
+  const n=niches[S.nicheKey];
+  document.getElementById('p2body').innerHTML=`
+<div class="qlbl" style="margin-bottom:8px">Your Offer Sentence</div>
+<div class="offer-hero"><div class="offer-txt">${n.offer}</div></div>
+<div style="font-size:11px;color:var(--MU);margin-bottom:16px;line-height:1.7">This is your pitch. Say it confidently. Anyone should understand it in 5 seconds.</div>
+<div class="qlbl" style="margin-bottom:8px">3 Pricing Levels</div>
+<div class="pgrid">
+<div class="pcard"><div class="ptier">Starter</div><div class="pamt">${n.low}/mo</div><div class="pdet">${n.lowD}<br><br>Land first client fast</div></div>
+<div class="pcard star"><div class="ptier">★ Standard</div><div class="pamt">${n.mid}/mo</div><div class="pdet">${n.midD}<br><br>Your main offer</div></div>
+<div class="pcard"><div class="ptier">Premium</div><div class="pamt">${n.high}/mo</div><div class="pdet">${n.highD}<br><br>After you have results</div></div>
+</div>
+<div class="res" style="margin-top:14px"><div class="res-title">What you deliver (plain English)</div><div class="res-txt">
+<strong>Starter:</strong> Set up a simple auto-reply tool. When someone messages the business, AI sends a reply automatically.<br><br>
+<strong>Standard:</strong> Auto-reply + follow-up sequence + booking link. Leads get nurtured automatically.<br><br>
+<strong>Premium:</strong> Everything above + monthly check-ins, tweaks, and performance reports.
+</div></div>
+<div class="navrow"><button class="nbtn" onclick="goPhase(0)">&larr; Back</button><button class="nbtn pri" onclick="buildAndUnlock(2)">NEXT: WHAT YOU BUILD &rarr;</button></div>`;
+}
+
+function buildP3(){
+  document.getElementById('p3body').innerHTML=`
+<div class="qlbl" style="margin-bottom:10px">3 Simple Automation Services You Can Sell</div>
+
+<div class="tool-card">
+<div class="tool-name">1. Auto-Reply Bot</div>
+<div class="tool-desc"><strong style="color:var(--L)">What it does:</strong> When someone messages the business on Instagram, Facebook, or via email — it automatically sends a reply using AI.<br><br><strong style="color:var(--L)">How it helps:</strong> Business never misses a lead. Replies happen in seconds, 24/7. Owner saves 2–4 hours/day.<br><br><strong style="color:var(--L)">Example:</strong> A coach gets 50 DMs/day. You set up auto-reply that answers FAQs and books calls automatically.</div>
+<div class="tool-badge">BEGINNER FRIENDLY</div>
+</div>
+
+<div class="tool-card">
+<div class="tool-name">2. Lead Form + Follow-Up</div>
+<div class="tool-desc"><strong style="color:var(--L)">What it does:</strong> A simple form on their website or link collects name + email. Then automation sends 3–5 follow-up emails over 7 days.<br><br><strong style="color:var(--L)">How it helps:</strong> Leads that don't buy immediately get nurtured automatically. Converts cold leads to warm ones.<br><br><strong style="color:var(--L)">Example:</strong> Real estate agent gets 20 form fills/week. You set up auto-email sequence that follows up without agent touching anything.</div>
+<div class="tool-badge">HIGH VALUE</div>
+</div>
+
+<div class="tool-card">
+<div class="tool-name">3. Missed-Call Text Back</div>
+<div class="tool-desc"><strong style="color:var(--L)">What it does:</strong> When a business misses a phone call, the system automatically texts the caller within 30 seconds.<br><br><strong style="color:var(--L)">How it helps:</strong> Local businesses lose 40–60% of leads from missed calls. This recovers them automatically.<br><br><strong style="color:var(--L)">Example:</strong> Plumber misses a call at 8pm. System texts: "Hi! We missed your call. We can help — reply here or book at [link]."</div>
+<div class="tool-badge">EASIEST TO SELL</div>
+</div>
+
+<div class="navrow"><button class="nbtn" onclick="goPhase(1)">&larr; Back</button><button class="nbtn pri" onclick="buildAndUnlock(3)">NEXT: TOOLS &amp; SETUP &rarr;</button></div>`;
+}
+
+function buildP4(){
+  document.getElementById('p4body').innerHTML=`
+<div class="qlbl" style="margin-bottom:10px">Free Tools — No Coding Needed</div>
+
+<div class="tool-card"><div class="tool-name">Make.com (free tier)</div><div class="tool-desc">Your main automation engine. Connect apps together with drag-and-drop. Like lego bricks for automations. Free plan handles beginners easily.</div><div class="tool-badge">START HERE</div></div>
+
+<div class="tool-card"><div class="tool-name">ManyChat</div><div class="tool-desc">Set up Instagram + Facebook auto-reply bots in under 1 hour. Free plan available. Drag-and-drop builder. No code ever.</div><div class="tool-badge">FOR DM BOTS</div></div>
+
+<div class="tool-card"><div class="tool-name">Tally.so (free forms)</div><div class="tool-desc">Build beautiful lead collection forms in minutes. Free. Connects to Make.com automatically. No design skills needed.</div><div class="tool-badge">LEAD FORMS</div></div>
+
+<div class="tool-card"><div class="tool-name">Mailerlite (free email)</div><div class="tool-desc">Send automated email sequences to leads. Free up to 1,000 subscribers. Drag-and-drop email builder. Set up sequences in 30 minutes.</div><div class="tool-badge">EMAIL SEQUENCES</div></div>
+
+<div class="tool-card"><div class="tool-name">OpenAI API (ChatGPT)</div><div class="tool-desc">Plug into Make.com to make replies sound human and personalized. Costs ~$5–20/mo in usage. Your client pays for this — not you.</div><div class="tool-badge">AI BRAIN</div></div>
+
+<div class="res" style="margin-top:14px"><div class="res-title">Your First Setup (30-min exercise)</div><div class="res-txt">
+1. Create free Make.com account<br>
+2. Create free ManyChat account<br>
+3. Connect ManyChat to a test Instagram page<br>
+4. Set up 1 auto-reply: "Thanks for messaging! We reply within 1 hour. In the meantime, what's your question?"<br>
+5. Screenshot it — this is your demo proof for clients<br><br>
+<strong>That demo gets you your first client.</strong>
+</div></div>
+
+<div class="navrow"><button class="nbtn" onclick="goPhase(2)">&larr; Back</button><button class="nbtn pri" onclick="buildAndUnlock(4)">NEXT: FIND CLIENTS &rarr;</button></div>`;
+}
+
+function buildP5(){
+  const n=niches[S.nicheKey];
+  document.getElementById('p5body').innerHTML=`
+<div class="qlbl" style="margin-bottom:8px">Where to Find ${n.name}</div>
+<div class="slist">
+<div class="sitem"><div class="snum">1</div><div><div class="stit">Google Maps</div><div class="sdesc">Search "${n.name} near [city]". Collect name, phone, email, Instagram. Look for businesses with under 30 reviews — they need marketing help.</div></div></div>
+<div class="sitem"><div class="snum">2</div><div><div class="stit">Instagram Search</div><div class="sdesc">Search hashtags like #[niche][city]. Find accounts with 500–10k followers. Low engagement rate = they need automation help.</div></div></div>
+<div class="sitem"><div class="snum">3</div><div><div class="stit">LinkedIn</div><div class="sdesc">Search job title directly. Filter by location. Message the decision-maker. High reply rate for automation services.</div></div></div>
+<div class="sitem"><div class="snum">4</div><div><div class="stit">Facebook Groups</div><div class="sdesc">Join "[niche] business owners" groups. See who posts "I'm overwhelmed" or "missing leads" — these are your warmest prospects.</div></div></div>
+</div>
+
+<div class="qlbl" style="margin:16px 0 8px">Signs They Need Automation</div>
+<div style="font-size:11px;color:var(--MU);line-height:2.1">
+✅ Slow replies (hours or days) to messages<br>
+✅ No booking link — they book manually<br>
+✅ Post inconsistently on social media<br>
+✅ Respond to some comments, ignore others<br>
+✅ Their website has no live chat or form<br>
+✅ They post "Sorry for late reply!" publicly
+</div>
+
+<div class="qlbl" style="margin:16px 0 8px">Daily Routine</div>
+<div class="drow"><div class="dtime">9 AM</div><div class="dtask">Find 10 new businesses. Save to Google Sheet: name, contact, platform, notes.</div><div class="ddur">30 min</div></div>
+<div class="drow"><div class="dtime">10 AM</div><div class="dtask">Send 10 cold messages using Phase 6 templates. Personalize 1 line each.</div><div class="ddur">45 min</div></div>
+<div class="drow"><div class="dtime">12 PM</div><div class="dtask">Reply to anyone who responded. Follow up on yesterday's ignored messages.</div><div class="ddur">20 min</div></div>
+<div class="drow"><div class="dtime">5 PM</div><div class="dtask">Update your list. Track replies, nos, and maybes. Note what's working.</div><div class="ddur">15 min</div></div>
+
+<div class="navrow"><button class="nbtn" onclick="goPhase(3)">&larr; Back</button><button class="nbtn pri" onclick="buildAndUnlock(5)">NEXT: OUTREACH MESSAGES &rarr;</button></div>`;
+}
+
+function buildP6(){
+  const n=niches[S.nicheKey];
+  const ts=[
+    {l:'Cold Email #1 — Curiosity',t:`Subject: Quick question about your automation\n\nHi [Name],\n\nI noticed your business is growing — congrats.\n\nI help ${n.name} automate their ${n.service} so they stop losing leads to slow replies.\n\nWould a 10-minute call this week make sense?\n\n— [Your Name]`},
+    {l:'Cold Email #2 — Problem Hook',t:`Subject: Are you still replying to messages manually?\n\nHi [Name],\n\nMost ${n.name} I talk to waste 3+ hours/day replying to the same questions over and over.\n\nI set up simple AI systems that handle it automatically.\n\nWant to see a quick example of what that looks like?\n\n— [Your Name]`},
+    {l:'Instagram DM #1',t:`Hey [Name]! Love what you're building. Quick question — are you still handling your DMs manually? I set up automations for ${n.name} that reply to leads instantly. Want me to show you how it works in 5 minutes?`},
+    {l:'Instagram DM #2',t:`Hi [Name], noticed you're active on here — are leads slipping through because you can't reply fast enough? I help ${n.name} automate that. Takes 1 day to set up. Happy to show you a demo?`},
+    {l:'Follow-Up #1 (Day 3)',t:`Hey [Name], just following up on my last message. Still happy to show you how ${n.name} are saving 10+ hours/week with simple automation. No pressure — just let me know if timing is off.`},
+    {l:'Follow-Up #2 — Final',t:`Hi [Name], last message from me. If you ever want to explore automating your ${n.service}, I'm here. Have a great week!`},
+  ];
+  let html='';
+  ts.forEach(t=>{
+    html+=`<div class="tcard"><div class="tlbl">${t.l}</div><div class="ttxt">${t.t.replace(/\n/g,'<br>')}</div><button class="cpbtn" onclick="copyT(this,\`${t.t.replace(/`/g,"'")}\`)">COPY</button></div>`;
+  });
+  document.getElementById('p6body').innerHTML=html+`<div class="navrow"><button class="nbtn" onclick="goPhase(4)">&larr; Back</button><button class="nbtn pri" onclick="buildAndUnlock(6)">NEXT: AI PERSONALIZATION &rarr;</button></div>`;
+}
+
+function buildP7(){
+  const n=niches[S.nicheKey];
+  const ps=[
+    {l:'Research a business before messaging',t:`I am selling automation services to ${n.name}. The business I want to contact is called [FILL IN], located in [FILL IN]. Their Instagram is [FILL IN]. Research their online presence and give me: (1) 3 pain points they likely have, (2) 1 specific thing I can mention in my message to show I did research, (3) the best opening line for a cold DM to them.`},
+    {l:'Personalize a cold message',t:`I help ${n.name} automate their ${n.service}. Write me a short cold Instagram DM (under 60 words) for this specific business:\n\nBusiness name: [FILL IN]\nWhat they do: [FILL IN]\nSomething specific I noticed: [FILL IN]\n\nMake it sound natural, not salesy. End with a soft question.`},
+    {l:'Generate better subject lines',t:`I send cold emails to ${n.name} about AI automation services. My current subject line is: "[FILL IN]". Give me 5 better alternatives that are under 8 words, curiosity-driven, and not spammy. No emojis.`},
+    {l:'Reply to an interested prospect',t:`A ${n.name} replied to my cold message saying: "[FILL IN]". I want to book a discovery call. Write me a friendly reply that: (1) acknowledges their reply warmly, (2) offers 2 specific time slots, (3) explains the call is 15 min and zero pressure. Under 80 words.`},
+  ];
+  let html=`<div class="qlbl" style="margin-bottom:8px">Copy-Paste AI Prompts</div>`;
+  ps.forEach(p=>{
+    html+=`<div class="abox"><div class="albl">${p.l}</div><div class="atxt">${p.t.replace(/\[FILL IN\]/g,'<span class="avar">[FILL IN]</span>').replace(/\n/g,'<br>')}</div><button class="cpbtn" onclick="copyT(this,\`${p.t.replace(/`/g,"'")}\`)">COPY PROMPT</button></div>`;
+  });
+  html+=`<div class="res" style="margin-top:14px"><div class="res-title">How to use</div><div class="res-txt">1. Open Claude.ai or ChatGPT<br>2. Paste prompt above<br>3. Fill in the [FILL IN] parts<br>4. Copy output and send<br>5. Always tweak before sending — never raw paste</div></div>
+<div class="navrow"><button class="nbtn" onclick="goPhase(5)">&larr; Back</button><button class="nbtn pri" onclick="buildAndUnlock(7)">NEXT: CLOSE CLIENTS &rarr;</button></div>`;
+  document.getElementById('p7body').innerHTML=html;
+}
+
+function buildP8(){
+  const n=niches[S.nicheKey];
+  document.getElementById('p8body').innerHTML=`
+<div class="qlbl" style="margin-bottom:8px">When they show interest</div>
+<div class="sblock"><div class="srole">They say: "Tell me more" or "Sounds interesting"</div><div class="stxt">You say:<br>"Great! I help ${n.name} like you set up automation that handles ${n.service} automatically — so you save 10+ hours a week and stop losing leads.<br><br>Let's jump on a quick 15-minute call. I'll show you exactly what I'd build for you. No pitch — just a conversation.<br><br>Are you free Tuesday or Wednesday this week?"</div></div>
+
+<div class="qlbl" style="margin:16px 0 8px">When they ask price</div>
+<div class="sblock"><div class="srole">They say: "How much do you charge?"</div><div class="stxt">You say:<br>"It depends on what you need automated. My setups start at ${n.low}/mo.<br><br>But before I quote anything, let me understand your current setup — I don't want to recommend something that doesn't fit your situation.<br><br>15-minute call? I'll tell you exactly what makes sense."</div></div>
+
+<div class="qlbl" style="margin:16px 0 8px">Closing after discovery call</div>
+<div class="sblock"><div class="srole">Send this message after the call</div><div class="stxt">Hey [Name],<br><br>Really enjoyed our chat. Based on what you told me, I can set up automation that [specific result you discussed].<br><br>I recommend the ${n.mid}/mo package — that includes [what you discussed]. I can have it live within 3–5 days.<br><br>Want me to send the details to get started?<br><br>— [Your Name]</div></div>
+
+<div class="qlbl" style="margin:16px 0 8px">Handling objections</div>
+<div style="font-size:11px;color:var(--MU);line-height:2.2">
+<strong style="color:var(--L)">"I need to think about it"</strong><br>
+→ "Totally fair. What's the main thing holding you back? Maybe I can help clarify."<br><br>
+<strong style="color:var(--L)">"We already tried automation and it didn't work"</strong><br>
+→ "That's actually common. Usually it's a setup problem, not the technology. I'd love to show you what different looks like — risk-free."<br><br>
+<strong style="color:var(--L)">"Too expensive"</strong><br>
+→ "Want to start with the ${n.low} starter just to see results first? No long-term commitment needed."
+</div>
+
+<div class="navrow"><button class="nbtn" onclick="goPhase(6)">&larr; Back</button><button class="nbtn pri" onclick="buildAndUnlock(8)">NEXT: DELIVERY SYSTEM &rarr;</button></div>`;
+}
+
+function buildP9(){
+  document.getElementById('p9body').innerHTML=`
+<div class="qlbl" style="margin-bottom:8px">Week 1 After Getting Paid</div>
+<div class="slist">
+<div class="sitem"><div class="snum">1</div><div><div class="stit">Onboarding Call (Day 1 — 30 min)</div><div class="sdesc">Ask: What platforms are they on? What questions do they get most? What result matters most? Get login access to their tools.</div></div></div>
+<div class="sitem"><div class="snum">2</div><div><div class="stit">Build the Automation (Days 2–3)</div><div class="sdesc">Use ManyChat or Make.com. Build the auto-reply or form system. Use ChatGPT to write the reply messages. Show client before going live.</div></div></div>
+<div class="sitem"><div class="snum">3</div><div><div class="stit">Test Everything (Day 4)</div><div class="sdesc">Send yourself a test message. Make sure reply triggers correctly. Check timing. Fix anything broken BEFORE client sees it.</div></div></div>
+<div class="sitem"><div class="snum">4</div><div><div class="stit">Go Live + First Report (Day 5–7)</div><div class="sdesc">Launch. Send client a simple update: "Live! Here's what's running, here's how to check results." They love this.</div></div></div>
+</div>
+
+<div class="qlbl" style="margin:16px 0 8px">Keeping Clients Long-Term</div>
+<div style="font-size:11px;color:var(--MU);line-height:2.2">
+✅ Send a 5-line weekly report (leads captured, replies sent, time saved)<br>
+✅ Always message client BEFORE they message you<br>
+✅ Improve the automation each month — never let it get stale<br>
+✅ At month 2, propose an upgrade or add-on<br>
+✅ Ask for a referral when they're happy — most will say yes
+</div>
+
+<div class="fin-box">
+<div class="fin-title">You Are Ready</div>
+<div class="fin-txt">
+✅ Niche chosen<br>
+✅ Offer built with pricing<br>
+✅ 3 automation services ready to sell<br>
+✅ Free tools selected — no code needed<br>
+✅ Client-finding system active<br>
+✅ Copy-paste outreach messages ready<br>
+✅ AI prompts to personalize everything<br>
+✅ Closing scripts for every objection<br>
+✅ Delivery system to keep clients long-term<br><br>
+<strong>One action: Open Make.com now. Create your account. That is step 1.</strong>
+</div>
+</div>
+
+<div class="navrow">
+<button class="nbtn" onclick="goPhase(7)">&larr; Back</button>
+<button class="nbtn" style="background:var(--Ldk);border-color:var(--L);color:var(--L);font-size:10px;letter-spacing:1px" onclick="sendPrompt('I finished all 9 phases of the AI automation coach. Give me my exact first 3 actions to do right now.')">ASK COACH WHAT TO DO NEXT ↗</button>
+</div>`;
+}
+
+function buildAndUnlock(n){
+  unlock(n);
+}
+
+function init(){
+  const panels=document.getElementById('panels');
+  const defs=[
+    {id:'p0',body:buildP1()},
+    {id:'p1',body:'<div class="sec-title">Phase 2: Define Your Service</div><div class="sec-desc">Your offer sentence, 3 pricing levels, and what you actually deliver.</div><div id="p2body"></div>'},
+    {id:'p2',body:'<div class="sec-title">Phase 3: What You Will Build</div><div class="sec-desc">3 simple automation services explained in plain language. Pick 1 to start.</div><div id="p3body"></div>'},
+    {id:'p3',body:'<div class="sec-title">Phase 4: Tools &amp; Setup</div><div class="sec-desc">Free no-code tools to build your automations. No coding ever.</div><div id="p4body"></div>'},
+    {id:'p4',body:'<div class="sec-title">Phase 5: Finding Clients</div><div class="sec-desc">Where to find businesses, how to spot who needs you, and your daily action routine.</div><div id="p5body"></div>'},
+    {id:'p5',body:'<div class="sec-title">Phase 6: Outreach Messages</div><div class="sec-desc">Copy-paste templates. Short. Natural. Goal is replies, not sales immediately.</div><div id="p6body"></div>'},
+    {id:'p6',body:'<div class="sec-title">Phase 7: AI Personalization</div><div class="sec-desc">Use AI to research businesses and write better messages faster.</div><div id="p7body"></div>'},
+    {id:'p7',body:'<div class="sec-title">Phase 8: Closing Clients</div><div class="sec-desc">Exact scripts for interest, pricing, objections, and closing.</div><div id="p8body"></div>'},
+    {id:'p8',body:'<div class="sec-title">Phase 9: Delivery System</div><div class="sec-desc">What you do after getting paid. Simple system, long-term clients.</div><div id="p9body"></div>'},
+  ];
+  defs.forEach((d,i)=>{
+    const div=document.createElement('div');
+    div.className='pnl'+(i===0?' on':'');
+    div.id=d.id;
+    div.innerHTML=d.body;
+    panels.appendChild(div);
+  });
+  buildNav();
+}
+
+init();
+</script>
